@@ -1,0 +1,39 @@
+{
+  "name": "p6s",
+  "productName": "P6S",
+  "version": "1.2.0",
+  "description": "A console-style game launcher you can drive from any controller.",
+  "main": "src/main/main.js",
+  "author": "P6S",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "build": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.p6s.launcher",
+    "productName": "P6S",
+    "files": ["src/**/*", "build/icon.ico", "package.json"],
+    "asarUnpack": ["src/main/scan.ps1", "**/*.node"],
+    "electronLanguages": ["en-US"],
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "P6S",
+      "artifactName": "P6S Setup.${ext}",
+      "runAfterFinish": true
+    }
+  }
+}
